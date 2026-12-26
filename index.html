@@ -359,18 +359,3 @@
   </script>
 </body>
 </html>
-1. أضف هذا التنسيق داخل <style> في index.html:
-header { gap: 10px; }
-nav { flex-wrap: wrap; overflow-x: visible; }
-.preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-2. استبدل حدث النقر لزر refreshPreviewBtn بهذا الكود فقط:
-document.getElementById('refreshPreviewBtn').onclick = () => {
-const p = state.projects.find(x => x.id === state.activeId);
-if (!p) return toast(tr().noProject);
-const frame = document.getElementById('previewFrame');
-if (!frame) return;
-frame.removeAttribute('src');
-frame.srcdoc = '';
-requestAnimationFrame(() => { frame.srcdoc = buildPreview(p); });
-toast(tr().refreshed);
-};
